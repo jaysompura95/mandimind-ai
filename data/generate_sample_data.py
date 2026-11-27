@@ -22,7 +22,7 @@ dates = pd.date_range("2023-01-01", "2025-12-31", freq="D")
 rows = []
 for crop, (base, amp, peak, vol) in CROPS.items():
     for mandi, factor in MANDIS.items():
-        doy = dates.dayofyear.values
+        doy = dates.day_of_year.values
         seasonal = 1 + amp * np.cos(2 * np.pi * (doy - peak) / 365)
         walk = np.cumsum(rng.normal(0, vol, len(dates)))
         walk -= np.convolve(walk, np.ones(90) / 90, mode="same") * 0.8

@@ -17,7 +17,7 @@ def _features(prices: pd.Series, dates: pd.DatetimeIndex) -> pd.DataFrame:
         df[f"lag{l}"] = prices.shift(l).values
     df["roll7"] = prices.shift(1).rolling(7).mean().values
     df["roll30"] = prices.shift(1).rolling(30).mean().values
-    doy = dates.dayofyear.values
+    doy = dates.day_of_year.values
     df["sin"] = np.sin(2 * np.pi * doy / 365)
     df["cos"] = np.cos(2 * np.pi * doy / 365)
     return df
@@ -26,8 +26,8 @@ def _features(prices: pd.Series, dates: pd.DatetimeIndex) -> pd.DataFrame:
 def _row(hist: list[float], date: pd.Timestamp) -> pd.DataFrame:
     s = pd.Series(hist + [np.nan])
     return _features(s, pd.DatetimeIndex([date] * len(s))).iloc[[-1]].assign(
-        sin=np.sin(2 * np.pi * date.dayofyear / 365),
-        cos=np.cos(2 * np.pi * date.dayofyear / 365))
+        sin=np.sin(2 * np.pi * date.day_of_year / 365),
+        cos=np.cos(2 * np.pi * date.day_of_year / 365))
 
 
 def _fit(prices: pd.Series, dates: pd.DatetimeIndex):
