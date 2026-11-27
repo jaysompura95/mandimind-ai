@@ -1,39 +1,302 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MandiMind AI</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f3f7f3;color:#183328;font:15px system-ui,Arial}.wrap{max-width:1100px;margin:auto;padding:24px}.head,.hero,.row,.metric,.panel{border-radius:16px}.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.brand{font-size:23px;font-weight:800;color:#176b4a}.sub{color:#718078;font-size:12px}.demo{background:#fff1d5;color:#805b17;border-radius:30px;padding:8px 12px;font-size:11px;font-weight:700}.hero{background:linear-gradient(110deg,#14583e,#2b8055);color:white;padding:26px;margin-bottom:16px}.hero h2{margin:0 0 8px;font-size:25px}.hero p{margin:0;color:#e0f1e6;max-width:700px}.filters,.metrics,.cols{display:grid;gap:13px;margin:14px 0}.filters{grid-template-columns:repeat(4,1fr)}.metrics{grid-template-columns:repeat(4,1fr)}.cols{grid-template-columns:1.35fr 1fr}.panel,.metric,.filter{background:white;border:1px solid #e1eae2;box-shadow:0 5px 20px #173c2410;padding:17px}.filter label{display:block;color:#718078;font-size:10px;text-transform:uppercase;font-weight:700;margin-bottom:7px}.filter select,.filter input{width:100%;border:0;background:white;font-size:14px;color:#183328;outline:0}.metric .sub{font-size:11px}.metric b{display:block;font-size:23px;margin:6px 0}.panel h3{font-size:15px;margin:0 0 12px}.chart{width:100%;height:225px}.pill{background:#e8f4ec;color:#176b4a;border-radius:20px;padding:5px 9px;font-size:10px;font-weight:700}.tip{background:#eff7f1;border:1px solid #d9e9de;padding:13px;border-radius:12px;font-size:12px;line-height:1.5;margin-bottom:12px}.tip strong{color:#176b4a;display:block;margin-bottom:4px}table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;padding:11px 6px;border-bottom:1px solid #edf1ed}th{color:#718078}.best{color:#176b4a;font-weight:800}.btn{background:white;border:1px solid #dce7df;border-radius:8px;color:#176b4a;padding:7px 10px;cursor:pointer;font-weight:700}.foot{font-size:10px;color:#718078;line-height:1.5;margin-top:17px}@media(max-width:760px){.filters,.metrics{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.wrap{padding:14px}}@media(max-width:420px){.head{align-items:flex-start;gap:8px;flex-direction:column}.hero h2{font-size:21px}}
-</style></head><body><main class="wrap">
-<header class="head"><div><div class="brand">🌾 MandiMind AI</div><div class="sub">Farmer Market Intelligence Platform</div></div><span class="demo">HACKATHON DEMO · SAMPLE DATA</span></header>
-<section class="hero"><h2>Make your next mandi decision with data.</h2><p>Compare market prices, explore crop trends and review an indicative forecast before deciding where to sell.</p></section>
-<section class="filters">
-<div class="filter"><label>Crop</label><select id="crop"><option>Wheat</option><option>Rice</option><option>Mustard</option><option>Potato</option></select></div>
-<div class="filter"><label>State</label><select id="state"><option>Uttarakhand</option><option>Uttar Pradesh</option><option>Haryana</option><option>Punjab</option></select></div>
-<div class="filter"><label>Quantity (quintals)</label><input id="qty" type="number" min="1" value="20"></div>
-<div class="filter"><label>Transport (₹ / quintal)</label><input id="cost" type="number" min="0" value="80"></div>
-</section>
-<section class="metrics">
-<div class="metric"><div class="sub">Current reference price</div><b id="price">₹2,275</b><div class="sub">Sample price / quintal</div></div>
-<div class="metric"><div class="sub">7-day indicative forecast</div><b id="forecast">₹2,310</b><div class="sub" id="change">↑ 1.5% vs reference</div></div>
-<div class="metric"><div class="sub">Top estimated net return</div><b id="net">₹44,800</b><div class="sub">After entered transport cost</div></div>
-<div class="metric"><div class="sub">Best-value sample market</div><b id="best" style="font-size:19px">Rishikesh</b><div class="sub">By estimated net price</div></div>
-</section>
-<section class="cols">
-<div class="panel"><h3>Price trend & indicative forecast <span class="pill">7-day outlook</span></h3><div class="sub" id="chartTitle">Wheat · ₹ per quintal</div><canvas id="chart" class="chart"></canvas><div class="sub">Historical sample series · Dashed line indicates illustrative forecast</div></div>
-<div class="panel"><h3>Smart market insight</h3><div class="tip"><strong id="recTitle">Consider comparing Rishikesh mandi</strong><span id="rec">Highest estimated net price in this sample after transport cost. Confirm today's price and transport quote before travelling.</span></div><p class="sub">What influences this insight?</p><p style="font-size:12px">📈 <b>Price direction</b><br><span id="direction" class="sub">Sample series shows a mild upward movement.</span></p><p style="font-size:12px">🚚 <b>Transport-adjusted comparison</b><br><span class="sub">Net estimate = mandi reference price minus entered transport cost.</span></p><p style="font-size:12px">⚠️ <b>Verify before selling</b><br><span class="sub">Quality deductions, fees and actual arrivals can change final returns.</span></p></div>
-</section>
-<section class="cols">
-<div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Mandi comparison</h3><button class="btn" id="recalc">Recalculate</button></div><div class="sub">Illustrative values · ₹ per quintal</div><table><thead><tr><th>Market</th><th>Price</th><th>Net estimate</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
-<div class="panel"><h3>Farmer decision checklist</h3><p>① Verify today's official mandi price and update time.</p><p>② Include transport, loading, unloading and market fees.</p><p>③ Check crop grade, moisture and quality requirements.</p><p>④ Compare the final net amount, not only the headline price.</p></div>
-</section>
-<p class="foot">Prototype notice: This demo uses illustrative sample data and a rule-based example forecast. It is not connected to live mandi prices and does not contain a trained or validated ML model. Do not use these figures for real selling or travel decisions. A production version needs verified Agmarknet/government data, source timestamps and forecast validation on historical holdout data.</p>
-</main>
-<script>
-const data={
-Wheat:{p:2275,f:2310,t:[2180,2195,2210,2200,2225,2240,2230,2250,2260,2275],m:[["Rishikesh",2320],["Dehradun",2290],["Haridwar",2260]]},
-Rice:{p:2180,f:2165,t:[2200,2190,2185,2195,2180,2170,2188,2190,2175,2180],m:[["Rishikesh",2210],["Dehradun",2190],["Haridwar",2160]]},
-Mustard:{p:5650,f:5735,t:[5480,5510,5500,5560,5580,5550,5600,5620,5610,5650],m:[["Rishikesh",5700],["Dehradun",5680],["Haridwar",5630]]},
-Potato:{p:1250,f:1320,t:[1160,1180,1170,1190,1210,1200,1220,1230,1240,1250],m:[["Rishikesh",1340],["Dehradun",1300],["Haridwar",1270]]}};
-const $=x=>document.getElementById(x),money=n=>"₹"+Math.round(n).toLocaleString("en-IN");
-function chart(vals,pred){let c=$("chart"),ctx=c.getContext("2d"),w=c.clientWidth,h=c.clientHeight,d=window.devicePixelRatio||1;c.width=w*d;c.height=h*d;ctx.scale(d,d);let a=[...vals,pred],lo=Math.min(...a)*.98,hi=Math.max(...a)*1.02,X=i=>28+i*(w-42)/(a.length-1),Y=v=>h-22-(v-lo)*(h-42)/(hi-lo);ctx.strokeStyle="#e8eee9";for(let j=0;j<4;j++){let yy=10+j*(h-32)/3;ctx.beginPath();ctx.moveTo(25,yy);ctx.lineTo(w-5,yy);ctx.stroke()}ctx.strokeStyle="#176b4a";ctx.lineWidth=2.5;ctx.beginPath();vals.forEach((v,i)=>i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)));ctx.stroke();ctx.strokeStyle="#e6a23c";ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(X(vals.length-1),Y(vals.at(-1)));ctx.lineTo(X(a.length-1),Y(pred));ctx.stroke();ctx.setLineDash([]);ctx.fillStyle="#176b4a";vals.forEach((v,i)=>{ctx.beginPath();ctx.arc(X(i),Y(v),3,0,7);ctx.fill()});ctx.fillStyle="#9b6b19";ctx.beginPath();ctx.arc(X(a.length-1),Y(pred),4,0,7);ctx.fill()}
-function update(){let c=$("crop").value,d=data[c],q=Math.max(1,+$("qty").value||1),cost=Math.max(0,+$("cost").value||0),m=d.m.map(x=>({name:x[0],price:x[1],net:x[1]-cost})).sort((a,b)=>b.net-a.net),best=m[0],pct=(d.f/d.p-1)*100;$("price").textContent=money(d.p);$("forecast").textContent=money(d.f);$("change").textContent=(pct>=0?"↑ ":"↓ ")+Math.abs(pct).toFixed(1)+"% vs reference";$("net").textContent=money(best.net*q);$("best").textContent=best.name;$("recTitle").textContent="Consider comparing "+best.name+" mandi";$("rec").textContent=best.name+" has the highest estimated net price in this sample after your transport cost. Confirm today's price and transport quote before travelling.";$("chartTitle").textContent=c+" · ₹ per quintal";$("direction").textContent=d.t.at(-1)>=d.t[0]?"Sample series shows an overall upward movement.":"Sample series shows an overall downward movement.";$("rows").innerHTML=m.map((x,i)=>`<tr><td>${x.name}</td><td>${money(x.price)}</td><td class="${i===0?'best':''}">${money(x.net)}</td><td>${i===0?'<span class="pill">Top</span>':''}</td></tr>`).join("");chart(d.t,d.f)}
-["crop","state","qty","cost"].forEach(id=>$(id).addEventListener("change",update));$("recalc").onclick=update;window.onresize=update;update();
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MandiMind AI — Intelligent Market Decision Platform</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Sticky Glass Navbar -->
+    <header class="topbar">
+      <div class="brand-wrap">
+        <div class="brand-logo" aria-hidden="true">🌾</div>
+        <div>
+          <div class="brand-title">MandiMind AI</div>
+          <div class="brand-sub" id="tagline">Sahi time, sahi bhav · Intelligent Mandi Advisory</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <span class="status-pill"><span class="pulse-dot"></span><span id="demoPill">DEMO · PRECOMPUTED ML OUTPUT</span></span>
+        <div class="lang-switch" id="langSwitch" data-lang="en" role="group" aria-label="Language toggle">
+          <div class="lang-thumb"></div>
+          <button class="lang-btn active" data-val="en">English</button>
+          <button class="lang-btn" data-val="hi">हिन्दी</button>
+        </div>
+        <button class="icon-btn" id="speakBtn" type="button">🔊 <span id="speakTxt">Read Aloud</span></button>
+        <a class="icon-btn" href="../pitch/">🎯 <span id="pitchLinkTxt">Pitch Deck</span></a>
+      </div>
+    </header>
+
+    <!-- Hero + Live Sell/Wait Advisory Card -->
+    <section class="hero-grid">
+      <div class="hero-card">
+        <div class="hero-kicker" id="heroKicker">AGRICULTURAL MARKET INTELLIGENCE</div>
+        <h1 id="heroTitle">Make every mandi trip count with data-backed timing.</h1>
+        <p id="heroDesc">Forecast crop prices with an 80% uncertainty band, inspect seasonal arrivals, and rank nearby mandis by estimated net return after transport costs.</p>
+      </div>
+
+      <div class="decision-card is-sell" id="decisionCard">
+        <div>
+          <div class="decision-top">
+            <div class="decision-badge" id="decisionBadge">✅ SELL NOW</div>
+            <span class="conf-chip" id="confChip">Confidence: High</span>
+          </div>
+          <p class="decision-msg" id="decisionMsg">Loading advisory...</p>
+        </div>
+        <div class="decision-meta">
+          <span id="shelfNote">Shelf-life window: 30 days</span>
+          <span id="bestDateNote">Peak expected: —</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Control Bar -->
+    <section class="controls-bar">
+      <div class="ctrl">
+        <label for="cropSel"><span id="lblCrop">Crop</span></label>
+        <select id="cropSel"></select>
+      </div>
+      <div class="ctrl">
+        <label for="mandiSel"><span id="lblMandi">Primary Mandi</span></label>
+        <select id="mandiSel"></select>
+      </div>
+      <div class="ctrl">
+        <label for="horizonRange"><span id="lblHorizon">Forecast Horizon</span><strong id="horizonVal">30d</strong></label>
+        <input id="horizonRange" type="range" min="7" max="30" value="30" />
+      </div>
+      <div class="ctrl">
+        <label for="qtyInput"><span id="lblQty">Quantity (Quintals)</span></label>
+        <input id="qtyInput" type="number" min="1" max="10000" value="50" />
+      </div>
+      <div class="ctrl">
+        <label for="rateInput"><span id="lblRate">Transport (₹/q/km)</span></label>
+        <input id="rateInput" type="number" min="0" max="10" step="0.05" value="0.35" />
+      </div>
+    </section>
+
+    <!-- Sliding Tabs -->
+    <div class="tabs-wrap">
+      <nav class="tabs" id="tabBar" role="tablist">
+        <div class="tab-slider" id="tabSlider"></div>
+        <button class="tab-btn active" data-tab="0" id="tabLbl0">📈 Forecast &amp; Advisory</button>
+        <button class="tab-btn" data-tab="1" id="tabLbl1">📊 Market Analytics</button>
+        <button class="tab-btn" data-tab="2" id="tabLbl2">🚚 Net-Return Shortlist</button>
+        <button class="tab-btn" data-tab="3" id="tabLbl3">⚙️ ML Pipeline &amp; Eval</button>
+      </nav>
+      <div class="model-pill" id="modelPill">Model: <strong>GradientBoostingRegressor</strong> · 30d Holdout Backtest</div>
+    </div>
+
+    <!-- KPI Row -->
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label" id="kpiLbl0">Current Modal Price</div>
+        <div class="kpi-val" id="kpiNow">—</div>
+        <div class="kpi-sub" id="kpiNowSub">Latest day</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label" id="kpiLbl1">Best Expected Price</div>
+        <div class="kpi-val" id="kpiBest">—</div>
+        <div class="kpi-sub up" id="kpiGain">—</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label" id="kpiLbl2">Top Net Mandi</div>
+        <div class="kpi-val" id="kpiTopMandi" style="font-size:17px">—</div>
+        <div class="kpi-sub up" id="kpiTopNet">—</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label" id="kpiLbl3">Backtest MAPE</div>
+        <div class="kpi-val" id="kpiMape">—</div>
+        <div class="kpi-sub" id="kpiMapeSub">30-day holdout</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label" id="kpiLbl4">Backtest MAE</div>
+        <div class="kpi-val" id="kpiMae">—</div>
+        <div class="kpi-sub">₹ / quintal</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label" id="kpiLbl5">Backtest RMSE</div>
+        <div class="kpi-val" id="kpiRmse">—</div>
+        <div class="kpi-sub">₹ / quintal</div>
+      </div>
+    </section>
+
+    <!-- Sliding Multi-Pane Viewport -->
+    <div class="viewport">
+      <div class="slides-track" id="slidesTrack">
+        <!-- Pane 0: Forecast & Advisory -->
+        <section class="view-pane active" data-pane="0">
+          <div class="grid-2-1">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3 id="fcChartTitle">Price History &amp; Recursive Forecast</h3>
+                  <div class="panel-sub" id="fcChartSub">Hover over points to inspect exact prices and 80% uncertainty band</div>
+                </div>
+                <div class="legend-row">
+                  <span class="legend-item"><span class="swatch" style="background:#475569"></span><span id="legHist">History (60d)</span></span>
+                  <span class="legend-item"><span class="swatch" style="background:#146c48"></span><span id="legFc">Forecast</span></span>
+                  <span class="legend-item"><span class="swatch band"></span><span id="legBand">80% Band</span></span>
+                </div>
+              </div>
+              <div class="chart-box">
+                <canvas id="fcCanvas"></canvas>
+                <div class="chart-tooltip" id="fcTip"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3 id="fiTitle">Model Feature Importance</h3>
+                  <div class="panel-sub" id="fiSub">Weights from GradientBoostingRegressor fit</div>
+                </div>
+              </div>
+              <div class="fi-list" id="fiList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pane 1: Market Analytics -->
+        <section class="view-pane" data-pane="1">
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3 id="arrTitle">Supply vs. Price Dynamics (60 Days)</h3>
+                  <div class="panel-sub" id="arrSub">Daily modal price (₹/q) vs. mandi arrivals (quintals)</div>
+                </div>
+                <div class="legend-row">
+                  <span class="legend-item"><span class="swatch" style="background:#146c48"></span>Price</span>
+                  <span class="legend-item"><span class="swatch" style="background:#94a3b8;height:8px"></span>Arrivals</span>
+                </div>
+              </div>
+              <div class="chart-box sm">
+                <canvas id="arrCanvas"></canvas>
+                <div class="chart-tooltip" id="arrTip"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3 id="seasTitle">12-Month Seasonal Price Pattern</h3>
+                  <div class="panel-sub" id="seasSub">Historical monthly mean price across the selected mandi</div>
+                </div>
+              </div>
+              <div class="chart-box sm">
+                <canvas id="seasCanvas"></canvas>
+                <div class="chart-tooltip" id="seasTip"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pane 2: Net-Return Shortlist -->
+        <section class="view-pane" data-pane="2">
+          <div class="grid-2-1">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3 id="shortTitle">Mandi Shortlist Ranked by Net Return</h3>
+                  <div class="panel-sub" id="shortSub">Adjust road distances (km) below to recompute rankings live</div>
+                </div>
+                <button class="icon-btn" id="resetDistBtn" type="button">↺ Reset Distances</button>
+              </div>
+              <div style="overflow-x:auto">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Rank</th>
+                      <th>Mandi</th>
+                      <th>Forecast (₹/q)</th>
+                      <th>Distance (km)</th>
+                      <th>Transport (₹/q)</th>
+                      <th>Net / q</th>
+                      <th>Net Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="shortlistRows"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3 id="netChartTitle">Net Return vs. Transport Cost</h3>
+                  <div class="panel-sub" id="netChartSub">Per-quintal breakdown at selected horizon</div>
+                </div>
+              </div>
+              <div class="chart-box sm">
+                <canvas id="netCanvas"></canvas>
+                <div class="chart-tooltip" id="netTip"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pane 3: ML Pipeline & Evaluation -->
+        <section class="view-pane" data-pane="3">
+          <div class="pipe-grid" id="pipeGrid">
+            <div class="pipe-card lit">
+              <div class="pipe-num">1</div>
+              <h4>Data Ingestion</h4>
+              <p>Reads daily <code>modal_price</code> &amp; <code>arrivals</code> series (≥120 days) from <code>mandi_prices.csv</code>; drop-in compatible with Agmarknet / data.gov.in.</p>
+            </div>
+            <div class="pipe-card">
+              <div class="pipe-num">2</div>
+              <h4>Feature Engineering</h4>
+              <p>Builds autoregressive lags (1, 2, 3, 7, 14, 30d), 7d &amp; 30d rolling means, and cyclical <code>sin/cos</code> day-of-year seasonality.</p>
+            </div>
+            <div class="pipe-card">
+              <div class="pipe-num">3</div>
+              <h4>ML &amp; Recursive Forecast</h4>
+              <p><code>GradientBoostingRegressor</code> predicts log price changes recursively across 7–30 days with <code>1.28·σ·√h</code> 80% uncertainty bands.</p>
+            </div>
+            <div class="pipe-card">
+              <div class="pipe-num">4</div>
+              <h4>Advisory &amp; Ranking</h4>
+              <p>Caps recommendations by crop shelf life, waits only for &gt;3% expected upside without low confidence, and ranks mandis by net return.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Farmer Decision Safeguards</h3>
+                  <div class="panel-sub">Mandatory checks before transporting produce</div>
+                </div>
+              </div>
+              <div class="check-item"><span>①</span><span>Confirm today's live Agmarknet / e-NAM mandi price and auction timing.</span></div>
+              <div class="check-item"><span>②</span><span>Verify real truck fare, loading/unloading charges, and mandi commission fees.</span></div>
+              <div class="check-item"><span>③</span><span>Check moisture, grading standards, and storage loss risk for perishable crops.</span></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Honest Holdout Evaluation</h3>
+                  <div class="panel-sub">Zero future-leakage 30-day recursive validation</div>
+                </div>
+              </div>
+              <div class="check-item"><span>📏</span><span><strong>Train/Test Split:</strong> Trains on all days prior to the last 30 days, then forecasts the final 30 days recursively.</span></div>
+              <div class="check-item"><span>📉</span><span><strong>Error Metrics:</strong> Current pair reports MAPE <strong id="evalMape">—</strong>, MAE <strong id="evalMae">—</strong>, RMSE <strong id="evalRmse">—</strong>.</span></div>
+              <div class="check-item"><span>🐍</span><span><strong>Full Backend:</strong> Run <code>streamlit run app.py</code> in the repository for live scikit-learn training on custom CSVs.</span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="foot-disclaimer" id="footNote">
+      <strong>Prototype Notice:</strong> This web demo displays precomputed outputs from MandiMind AI's <code>GradientBoostingRegressor</code> (<code>src/model.py</code>) trained on synthetic demo data (<code>data/mandi_prices.csv</code>). Forecasts are decision-support estimates, not guaranteed prices. Connect verified Agmarknet / government data before real selling decisions.
+    </footer>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
