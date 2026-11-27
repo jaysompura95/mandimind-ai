@@ -2,7 +2,7 @@
 
 **Sahi time, sahi bhav.** *Intelligent Agricultural Market Decision Platform*
 
-[![CI](https://img.shields.io/badge/CI-pytest-176b4a?logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
+[![CI](https://github.com/jaysompura95/mandimind-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/jaysompura95/mandimind-ai/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](requirements.txt)
 [![Streamlit](https://img.shields.io/badge/App-Streamlit%20%2B%20Plotly-FF4B4B?logo=streamlit&logoColor=white)](app.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
