@@ -3,9 +3,16 @@
 **Sahi time, sahi bhav.** *Intelligent Agricultural Market Decision Platform*
 
 [![CI](https://github.com/jaysompura95/mandimind-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/jaysompura95/mandimind-ai/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-176b4a?logo=githubpages&logoColor=white)](https://jaysompura95.github.io/mandimind-ai/)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](requirements.txt)
 [![Streamlit](https://img.shields.io/badge/App-Streamlit%20%2B%20Plotly-FF4B4B?logo=streamlit&logoColor=white)](app.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+### 🌐 Live Links
+- **Project Hub:** https://jaysompura95.github.io/mandimind-ai/
+- **Interactive HTML Prototype:** https://jaysompura95.github.io/mandimind-ai/prototype/
+- **Interactive Pitch Deck (8 Slides):** https://jaysompura95.github.io/mandimind-ai/pitch/
+- **One-Pager PDF:** https://jaysompura95.github.io/mandimind-ai/pitch/MandiMind_AI_Idea_One_Pager.pdf
 
 MandiMind AI helps farmers answer two critical questions before selling produce:
 1. **When to sell?** — 7–30 day crop price forecasts with an 80% uncertainty band and conservative **Sell Now / Wait** advice capped by crop shelf life.
